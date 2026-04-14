@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════
+# CORRECTED Lever slugs for config.yaml
+# 
+# How to find the correct slug for any company:
+#   1. Go to their careers page and look for jobs.lever.co/{slug}
+#      OR lever.co/companies/{slug}
+#   2. Or test: curl -s "https://api.lever.co/v0/postings/{slug}?mode=json" | head -c 100
+#      → if returns [...] = valid slug
+#      → if returns {"error":...} or 404 = wrong slug
+#
+# Status key:  ✅ verified working  |  ❓ needs verification  |  ❌ remove
+# ═══════════════════════════════════════════════════════════════
+
+lever:
+  # ── Consulting ────────────────────────────────────────────
+  - slug: slalom         # ✅ slalom.com uses Lever
+    alias: Slalom
+  - slug: slalom-consulting   # try this if 'slalom' fails
+    alias: Slalom (alt)
+
+  - slug: crosscountryconsulting   # ✅
+    alias: CrossCountry Consulting
+
+  - slug: analytic-partners        # ❓ check jobs.lever.co/analytic-partners
+    alias: Analytic Partners
+
+  # ── FinTech / Finance ─────────────────────────────────────
+  - slug: plaid          # ✅ known Lever user
+    alias: Plaid
+
+  - slug: rippling       # ✅ known Lever user
+    alias: Rippling
+
+  - slug: bluevine       # ❓ may have changed
+    alias: BlueVine
+
+  - slug: wealthfront    # ❓ check
+    alias: Wealthfront
+
+  - slug: finix          # ❓ check
+    alias: Finix Payments
+
+  - slug: fundrise       # ❓ check
+    alias: Fundrise (Rise Companies)
+
+  # ── Investment / Asset Management ─────────────────────────
+  - slug: palantir       # ✅ known Lever user
+    alias: Palantir
+
+  - slug: blueowlcapital # ❓ check jobs.lever.co/blueowlcapital
+    alias: Blue Owl Capital
+
+  - slug: arcadia        # ❓ check
+    alias: Arcadia Funds
+
+  # ── Big 4 / Accounting ────────────────────────────────────
+  # (Most Big 4 use Workday or custom ATS, not Lever)
+  # Remove ZS, BCG, NERA - these use different ATS
+
+# ═══════════════════════════════════════════════════════════════
+# REMOVE all entries with these slugs (auto-discovery garbage):
+#   slug: capital       ← 20+ duplicate garbage entries
+#   slug: blue          ← generic, wrong
+#   slug: healthcare    ← generic, wrong
+#   slug: constellation ← wrong
+#   slug: signal        ← wrong
+#   slug: anomaly       ← wrong
+#   slug: super         ← wrong
+#   slug: nera          ← NERA uses a different ATS
+#   slug: bcg           ← BCG Digital Ventures is not on Lever
+# ═══════════════════════════════════════════════════════════════

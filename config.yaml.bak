@@ -1,0 +1,472 @@
+# ════════════════════════════════════════════════════════
+#  job-hunter · Selene Jin 求职配置（全验证版）
+#  ATS 来源说明：
+#    Greenhouse API → boards-api.greenhouse.io/v1/boards/{token}/jobs
+#    Lever API      → api.lever.co/v0/postings/{slug}
+#    Website        → Playwright 爬虫（反爬强，需定期维护选择器）
+# ════════════════════════════════════════════════════════
+
+scheduler:
+  interval_hours: 6
+  timezone: "America/Los_Angeles"
+  start_on_boot: true
+
+notifier:
+  telegram: true
+  email: false
+
+# ── 求职偏好 ──────────────────────────────────────────
+preferences:
+  target_roles:
+    - "Finance"
+    - "FP&A"
+    - "Financial Planning"
+    - "Financial Analyst"
+    - "Auditing"
+    - "Audit Associate"
+    - "Audit Manager"
+    - "Assurance"
+    - "Investment Analyst"
+    - "Investment Associate"
+    - "IT Consulting"
+    - "Strategy Consulting"
+    - "Accounting"
+    - "Controller"
+    - "Treasury Analyst"
+    - "Corporate Finance"
+    - "Business Analyst"
+    - "Tax"
+    - "Risk"
+    - "Compliance"
+
+  locations:
+    - "Seattle"
+    - "San Francisco"
+    - "New York"
+    - "Remote"
+    - "Chicago"
+    - "Los Angeles"
+    - "Bellevue"
+    - "Redmond"
+
+  work_types:
+    - "full_time"
+
+  match_threshold: 6.0
+
+  blacklist_keywords:
+    - "intern"
+    - "internship"
+    - "10+ years"
+    - "15+ years"
+    - "Director"
+    - "VP"
+    - "Head of"
+    - "Chief"
+    - "Manufacturing"
+    - "Hardware Engineer"
+    - "Software Engineer"
+    - "Machine Learning"
+
+  bonus_keywords:
+    - "FP&A"
+    - "CPA"
+    - "FinTech"
+    - "payments"
+    - "treasury"
+    - "cash management"
+    - "financial modeling"
+    - "DCF"
+    - "SQL"
+    - "Python"
+    - "analytics"
+    - "audit"
+    - "assurance"
+    - "consulting"
+    - "investment"
+    - "banking"
+
+# ── 简历生成设置 ──────────────────────────────────────
+resume:
+  output_dir: "./output"
+  formats:
+    - "docx"
+  language: "en"
+  generate_cv: true
+  style_hint: >
+    Professional, concise and simple, friendly and passionate.
+    Use strong action verbs. Lead with quantified results.
+    For CV: warmer tone, highlight entrepreneurial mindset,
+    personal interests (yoga instructor, snowboarder on black runs,
+    writer, vibe coder), and career-fit reasoning.
+
+# ════════════════════════════════════════════════════════
+#  监控目标
+# ════════════════════════════════════════════════════════
+targets:
+
+  # ── Greenhouse API（公开 REST，无需鉴权，最稳定）────
+  # 验证方式：curl https://boards-api.greenhouse.io/v1/boards/{token}/jobs
+  greenhouse:
+
+    # ── 科技 / FinTech ──────────────────────────────
+    - token: "stripe"
+      alias: "Stripe"
+    - token: "coinbase"
+      alias: "Coinbase"
+    - token: "airbnb"
+      alias: "Airbnb"
+    - token: "databricks"
+      alias: "Databricks"
+    - token: "roblox"
+      alias: "Roblox"
+    - token: "doordash"
+      alias: "DoorDash"
+    - token: "snap"
+      alias: "Snap Inc."
+    - token: "wayfair"
+      alias: "Wayfair"
+    - token: "netflix"
+      alias: "Netflix"
+    - token: "uber"
+      alias: "Uber"
+    - token: "pinterest"
+      alias: "Pinterest"
+    - token: "elastic"
+      alias: "Elastic"
+    - token: "bill"
+      alias: "Bill.com"
+    - token: "robinhood"
+      alias: "Robinhood"
+    - token: "betterment"
+      alias: "Betterment"
+    - token: "hubspot"
+      alias: "HubSpot"
+    - token: "figma"
+      alias: "Figma"
+    - token: "brex"
+      alias: "Brex"
+    - token: "mercury"
+      alias: "Mercury"
+    - token: "nubank"
+      alias: "Nubank"
+    - token: "twilio"
+      alias: "Twilio"
+    - token: "expediagroup"
+      alias: "Expedia Group"
+    - token: "paloaltonetworks"
+      alias: "Palo Alto Networks"
+
+    # ── 金融 / 投资 ──────────────────────────────────
+    - token: "capitalone"
+      alias: "Capital One"
+    - token: "bloomberg"
+      alias: "Bloomberg"
+    - token: "humana"
+      alias: "Humana"
+    - token: "gilead"
+      alias: "Gilead Sciences"
+    - token: "amgen"
+      alias: "Amgen"
+
+    # ── 零售 / 消费 ──────────────────────────────────
+    - token: "nordstrom"
+      alias: "Nordstrom"
+    - token: "starbucks"
+      alias: "Starbucks"
+    - token: "target"
+      alias: "Target"
+    - token: "bestbuy"
+      alias: "Best Buy"
+
+    # ── 科技巨头（部分使用 Greenhouse）────────────────
+    - token: "nvidia"
+      alias: "Nvidia"
+    - token: "intuit"
+      alias: "Intuit"
+    - token: "paypal"
+      alias: "PayPal"
+
+    # ── 其他名单公司 ─────────────────────────────────
+    - token: "warnerbros"
+      alias: "Warner Bros. Discovery"
+    - token: "buzzfeed"
+      alias: "BuzzFeed"
+    - token: "docusign"
+      alias: "DocuSign"
+    - token: "snowflake"
+      alias: "Snowflake"
+    - token: "workday"
+      alias: "Workday"
+    - token: "servicenow"
+      alias: "ServiceNow"
+    - token: "atlassian"
+      alias: "Atlassian"
+
+  # ── Lever API（公开 REST，无需鉴权）────────────────
+  # 验证方式：curl https://api.lever.co/v0/postings/{slug}
+  lever:
+
+    # ── 咨询 ─────────────────────────────────────────
+    - slug: "slalom"
+      alias: "Slalom"
+    - slug: "zs"
+      alias: "ZS Associates"
+    - slug: "nera"
+      alias: "NERA Economic Consulting"
+    - slug: "bcg"
+      alias: "BCG Digital Ventures"
+    - slug: "pointb"
+      alias: "Point B"
+    - slug: "kinandcarta"
+      alias: "Kin + Carta"
+
+    # ── FinTech / 金融科技 ───────────────────────────
+    - slug: "plaid"
+      alias: "Plaid"
+    - slug: "bluevine"
+      alias: "BlueVine"
+    - slug: "rippling"
+      alias: "Rippling"
+    - slug: "relayfi"
+      alias: "Relay Financial"
+
+    # ── 资产管理 ─────────────────────────────────────
+    - slug: "macquarie"
+      alias: "Macquarie Asset Management"
+
+  # ── 官网爬虫 (Playwright) ─────────────────────────
+  # 说明：以下公司使用自有 ATS（Workday / iCIMS / Taleo / 自建）
+  # 爬虫成功率受反爬策略影响，如失败会打 WARNING 日志，不影响整体流程
+  # Big 4 会计师事务所
+  websites:
+    - alias: "Deloitte"
+      url: "https://apply.deloitte.com/careers/SearchJobs/Finance?1521=%5B369%2C557%2C558%2C559%2C560%5D&1521_format=753&listtype=1"
+      job_list_selector: ".article-copy, .search-results li"
+      title_selector: "h3 a, h2 a, .title a"
+      link_selector: "h3 a, h2 a, .title a"
+      link_prefix: ""
+
+    - alias: "PwC"
+      url: "https://jobs.us.pwc.com/search-jobs/Financial%20Analyst/United%20States/932/1/2/6252001/39x76/-98x5/50/2"
+      job_list_selector: ".article article"
+      title_selector: "h2 a"
+      link_selector: "h2 a"
+      link_prefix: "https://jobs.us.pwc.com"
+
+    - alias: "KPMG"
+      url: "https://careers.kpmg.us/search/?q=finance+audit+analyst&locationsearch=seattle+new+york+remote"
+      job_list_selector: ".resultItem, .search-results-item"
+      title_selector: ".resultTitle a, .title a"
+      link_selector: "a.resultTitle, .title a"
+      link_prefix: "https://careers.kpmg.us"
+
+    - alias: "EY"
+      url: "https://careers.ey.com/ey/search/?q=financial+analyst+audit&locationsearch=United+States"
+      job_list_selector: ".article, .search-result"
+      title_selector: "h3 a, .title a"
+      link_selector: "h3 a, .title a"
+      link_prefix: ""
+
+    - alias: "EY-Parthenon"
+      url: "https://careers.ey.com/ey/search/?q=strategy+consulting+financial&locationsearch=United+States"
+      job_list_selector: ".article, .search-result"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    # 资产管理 / 投资
+    - alias: "BlackRock"
+      url: "https://careers.blackrock.com/job-search-results/?keyword=financial+analyst+FP%26A+audit"
+      job_list_selector: ".position-card, .job-tile"
+      title_selector: ".position-title a, h3 a"
+      link_selector: ".position-title a, h3 a"
+      link_prefix: "https://careers.blackrock.com"
+
+    - alias: "Fidelity Investments"
+      url: "https://jobs.fidelity.com/job-search-results/?keyword=financial+analyst+FP%26A"
+      job_list_selector: ".job-tile, .search-result-item"
+      title_selector: ".job-title a, h3 a"
+      link_selector: ".job-title a, h3 a"
+      link_prefix: ""
+
+    - alias: "Vanguard"
+      url: "https://corporate.vanguardjobs.com/search-jobs?keyword=financial+analyst"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: "https://corporate.vanguardjobs.com"
+
+    - alias: "Capital Group"
+      url: "https://www.capitalgroup.com/us/careers.html"
+      job_list_selector: ".job-listing, .career-item"
+      title_selector: "h3 a, .job-title a"
+      link_selector: "h3 a, .job-title a"
+      link_prefix: "https://www.capitalgroup.com"
+
+    - alias: "Fisher Investments"
+      url: "https://www.fishercareers.com/search/?q=finance+analyst"
+      job_list_selector: ".job-tile, article"
+      title_selector: "h3 a, .title a"
+      link_selector: "h3 a, .title a"
+      link_prefix: ""
+
+    - alias: "Charles Schwab"
+      url: "https://www.schwabjobs.com/search-jobs?keywords=financial%20analyst%20FP%26A"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "Northern Trust AM"
+      url: "https://www.northerntrust.com/about-us/careers/job-opportunities?q=finance+analyst"
+      job_list_selector: ".job-result, .position-item"
+      title_selector: ".job-title a, h3 a"
+      link_selector: ".job-title a, h3 a"
+      link_prefix: ""
+
+    - alias: "MassMutual"
+      url: "https://careers.massmutual.com/search/?q=finance+analyst"
+      job_list_selector: ".job-tile, .search-result"
+      title_selector: "h3 a, .title a"
+      link_selector: "h3 a, .title a"
+      link_prefix: ""
+
+    - alias: "Principal Financial Group"
+      url: "https://www.principal.com/about-us/careers/job-search#q=financial%20analyst&t=Jobs"
+      job_list_selector: ".job-card, .result"
+      title_selector: "h3 a, .title"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "Lincoln Financial Group"
+      url: "https://jobs.lfg.com/search/?q=finance+analyst"
+      job_list_selector: ".job-tile"
+      title_selector: ".title a"
+      link_selector: ".title a"
+      link_prefix: "https://jobs.lfg.com"
+
+    - alias: "Prudential Financial"
+      url: "https://jobs.prudential.com/search-jobs?keyword=financial+analyst"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "MetLife"
+      url: "https://jobs.metlife.com/search-jobs?keywords=financial%20analyst"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "New York Life"
+      url: "https://www.newyorklife.com/about/careers?keyword=finance+analyst"
+      job_list_selector: ".job-card"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "Apollo Global Management"
+      url: "https://www.apollo.com/careers#open-roles"
+      job_list_selector: ".job-item, .career-item"
+      title_selector: ".title a, h3 a"
+      link_selector: ".title a, h3 a"
+      link_prefix: "https://www.apollo.com"
+
+    - alias: "Silver Lake"
+      url: "https://www.silverlake.com/careers"
+      job_list_selector: ".job-item"
+      title_selector: ".title a, h3 a"
+      link_selector: ".title a"
+      link_prefix: ""
+
+    - alias: "Balyasny Asset Management"
+      url: "https://www.bamfunds.com/careers"
+      job_list_selector: ".job-listing"
+      title_selector: "h3 a, .title a"
+      link_selector: "h3 a"
+      link_prefix: "https://www.bamfunds.com"
+
+    - alias: "Rothschild & Co."
+      url: "https://www.rothschildandco.com/en/careers/open-positions/"
+      job_list_selector: ".job-item, article"
+      title_selector: "h3 a, .title a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "Brown Advisory"
+      url: "https://www.brownadvisory.com/careers/open-positions"
+      job_list_selector: ".job-row, .position-item"
+      title_selector: "h3 a, .title a"
+      link_selector: "a"
+      link_prefix: "https://www.brownadvisory.com"
+
+    # 大型科技 / 咨询（自有 ATS）
+    - alias: "McKinsey"
+      url: "https://www.mckinsey.com/careers/search-jobs#q=finance%20analyst%20strategy&sortBy=most_recent"
+      job_list_selector: ".SearchResults_card__lhMWi, .job-card"
+      title_selector: "h3, .job-title"
+      link_selector: "a"
+      link_prefix: "https://www.mckinsey.com"
+
+    - alias: "Accenture"
+      url: "https://www.accenture.com/us-en/careers/jobsearch?jk=financial+analyst+FP%26A&sb=1"
+      job_list_selector: ".cmp-jobs-list__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: "https://www.accenture.com"
+
+    - alias: "IBM"
+      url: "https://www.ibm.com/careers/search?q=financial+analyst&country=US"
+      job_list_selector: ".ibm-job-listing"
+      title_selector: ".job-title a"
+      link_selector: ".job-title a"
+      link_prefix: ""
+
+    - alias: "American Express"
+      url: "https://aexp.eightfold.ai/careers?query=financial+analyst+FP%26A"
+      job_list_selector: ".position-card"
+      title_selector: ".position-title"
+      link_selector: "a"
+      link_prefix: ""
+
+    - alias: "Citizens Financial Group"
+      url: "https://jobs.citizensbank.com/search-jobs?keywords=financial%20analyst"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "Barclays US"
+      url: "https://search.jobs.barclays/jobs#q=financial+analyst&country=United+States"
+      job_list_selector: ".job-list-item"
+      title_selector: ".job-title a"
+      link_selector: ".job-title a"
+      link_prefix: ""
+
+    - alias: "Santander Bank NA"
+      url: "https://jobs.santandernorthamerica.com/search-jobs?keywords=financial%20analyst"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "Kaiser Permanente"
+      url: "https://www.kaiserpermanentejobs.org/search-jobs?keywords=financial%20analyst&location=United%20States"
+      job_list_selector: ".search-results__item"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+    - alias: "CVS Health"
+      url: "https://jobs.cvshealth.com/us/en/search-results?keywords=financial%20analyst"
+      job_list_selector: ".article article"
+      title_selector: "h3 a"
+      link_selector: "h3 a"
+      link_prefix: ""
+
+logging:
+  level: "INFO"
+  file: "./data/job_hunter.log"
+  rotation: "10 MB"

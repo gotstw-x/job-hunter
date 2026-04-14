@@ -1,0 +1,36 @@
+# Fly.io 部署配置
+# 使用 fly.io 免费层部署（256MB RAM 够用）
+# 部署命令：fly launch --no-deploy → 设置 secrets → fly deploy
+
+app = "job-hunter-yourname"   # 改成你的应用名，全球唯一
+primary_region = "sin"        # 新加坡节点（离亚洲近，延迟低）
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  # 非敏感配置可直接写在这里
+  # 敏感信息用 fly secrets set KEY=VALUE 注入
+
+[mounts]
+  # 挂载持久化卷，保存 SQLite 数据库和生成的简历
+  source = "job_hunter_data"
+  destination = "/app/data"
+
+[[mounts]]
+  source = "job_hunter_output"
+  destination = "/app/output"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+# 不需要对外暴露 HTTP 端口（纯定时任务）
+# 如果启用了 Webhook，取消下面的注释：
+# [[services]]
+#   internal_port = 8080
+#   protocol = "tcp"
+#   [[services.ports]]
+#     port = 443
+#     handlers = ["tls", "http"]
